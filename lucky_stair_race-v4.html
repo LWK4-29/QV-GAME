@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>幸運爬樓梯</title>
+<style>
+  /* 預設主題變數：星空藍（經典尾牙） */
+  :root,
+  body[data-theme="midnight"] {
+    --bg: radial-gradient(circle at top,#30466c,#10182d 65%);
+    --text: #fff;
+    --muted: #b8c7e2;
+    --border: #ffffff25;
+    --card-bg: linear-gradient(145deg,#223456,#17233d);
+    --view-bg: linear-gradient(#7dc4e8 0%,#d7efef 52%,#5c877c 53%,#2d4649 100%);
+    --cloud: #ffffffbb;
+    --mount1: #4e7a76;
+    --mount2: #3d6562;
+    --label-bg: #ffffffbf;
+    --label-border: #ffffffea;
+    --label-text: #102536;
+    --lane-rail: #f0e6cc;
+    --lane-step-dark: #8b5e3c;
+    --lane-step-light: #c99663;
+    --pill-bg: transparent;
+    --pill-border: #ffffff35;
+    --team-bg: #ffffff0c;
+    --team-active-bg: #ffffff18;
+    --team-active-border: #ffda78;
+    --dice-color: #ffda78;
+    --result-color: #ffe49a;
+    --btn-primary: linear-gradient(#ffe7a5,#ffc34e);
+    --btn-primary-text: #1c2942;
+    --btn-primary-shadow: #a66b22;
+    --btn-fs: linear-gradient(#4c689c,#2c4168);
+    --btn-fs-shadow: #16223a;
+    --modal-box-bg: linear-gradient(145deg,#30466d,#17233d);
+    --start-dark: #233048;
+  }
+
+  /* 主題二：喜慶紅金（新春尾牙） */
+  body[data-theme="festive"] {
+    --bg: radial-gradient(circle at top,#8f1d24,#3a0a0e 70%);
+    --text: #fff8eb;
+    --muted: #f3c8b6;
+    --border: #ffd27d40;
+    --card-bg: linear-gradient(145deg,#6f181e,#460d12);
+    --view-bg: linear-gradient(#f5c16c 0%,#ffe8b5 48%,#c85a32 50%,#781e1c 100%);
+    --cloud: #fff3d6cc;
+    --mount1: #b5452e;
+    --mount2: #8c2d20;
+    --label-bg: #fff6e0d9;
+    --label-border: #ffcf6e;
+    --label-text: #6e1414;
+    --lane-rail: #ffd77a;
+    --lane-step-dark: #8c1f1f;
+    --lane-step-light: #d94e34;
+    --pill-bg: #5e111688;
+    --pill-border: #ffd27d66;
+    --team-bg: #00000024;
+    --team-active-bg: #ffd27d28;
+    --team-active-border: #ffd77a;
+    --dice-color: #ffe07d;
+    --result-color: #ffe89e;
+    --btn-primary: linear-gradient(#ffe899,#ffb830);
+    --btn-primary-text: #5a120a;
+    --btn-primary-shadow: #8f4700;
+    --btn-fs: linear-gradient(#b83227,#7a1a13);
+    --btn-fs-shadow: #3f0a06;
+    --modal-box-bg: linear-gradient(145deg,#7d1b22,#440c10);
+    --start-dark: #6e1414;
+  }
+
+  /* 主題三：清新薄荷（明亮可愛） */
+  body[data-theme="mint"] {
+    --bg: linear-gradient(160deg,#dff7f0 0%,#b8e8dc 50%,#94d4d0 100%);
+    --text: #163b3f;
+    --muted: #346268;
+    --border: #163b3f22;
+    --card-bg: linear-gradient(145deg,#ffffffeb,#ecfbf7e8);
+    --view-bg: linear-gradient(#99e2f2 0%,#e7fbf6 52%,#7ed4a6 53%,#3f9c7f 100%);
+    --cloud: #ffffffee;
+    --mount1: #62bd97;
+    --mount2: #489f82;
+    --label-bg: #ffffffdc;
+    --label-border: #4aa38b;
+    --label-text: #154240;
+    --lane-rail: #fff5e4;
+    --lane-step-dark: #d18f5c;
+    --lane-step-light: #f2c496;
+    --pill-bg: #ffffffaa;
+    --pill-border: #163b3f30;
+    --team-bg: #163b3f0c;
+    --team-active-bg: #fff2c2;
+    --team-active-border: #f09d38;
+    --dice-color: #e67e22;
+    --result-color: #d35400;
+    --btn-primary: linear-gradient(#ffd470,#ffae34);
+    --btn-primary-text: #3d2100;
+    --btn-primary-shadow: #c47400;
+    --btn-fs: linear-gradient(#2fa68f,#1f7d6e);
+    --btn-fs-shadow: #134f46;
+    --modal-box-bg: linear-gradient(145deg,#ffffff,#e6f7f2);
+    --start-dark: #1f5c57;
+  }
+
+  /* 主題四：霓虹派對（電音夜晚） */
+  body[data-theme="neon"] {
+    --bg: radial-gradient(circle at top,#381c6b,#0f091f 68%);
+    --text: #f5f2ff;
+    --muted: #c8b6ff;
+    --border: #ff5cf444;
+    --card-bg: linear-gradient(145deg,#241547,#120a26);
+    --view-bg: linear-gradient(#1f1147 0%,#4b227a 48%,#ff4fd8 50%,#1d113a 52%,#0c081c 100%);
+    --cloud: #9f7aea55;
+    --mount1: #3b1d70;
+    --mount2: #24124d;
+    --label-bg: #120a26cc;
+    --label-border: #5cf2ff;
+    --label-text: #5cf2ff;
+    --lane-rail: #5cf2ff;
+    --lane-step-dark: #3e1f73;
+    --lane-step-light: #7c3aed;
+    --pill-bg: #1d0f3d88;
+    --pill-border: #5cf2ff66;
+    --team-bg: #ffffff0e;
+    --team-active-bg: #ff5cf424;
+    --team-active-border: #5cf2ff;
+    --dice-color: #5cf2ff;
+    --result-color: #ff8df2;
+    --btn-primary: linear-gradient(#ff7bf0,#c93bff);
+    --btn-primary-text: #fff;
+    --btn-primary-shadow: #6e1099;
+    --btn-fs: linear-gradient(#00d2ff,#3a7bd5);
+    --btn-fs-shadow: #173a70;
+    --modal-box-bg: linear-gradient(145deg,#2b1557,#130929);
+    --start-dark: #ff5cf4;
+  }
+
+  /* 主題五：森系木質（溫馨露營） */
+  body[data-theme="forest"] {
+    --bg: radial-gradient(circle at top,#3f5946,#1b281f 68%);
+    --text: #f6f4ec;
+    --muted: #cdd9cb;
+    --border: #ffffff28;
+    --card-bg: linear-gradient(145deg,#2e4234,#1f2e24);
+    --view-bg: linear-gradient(#a7d5c9 0%,#eef3e0 52%,#7ca068 53%,#3c5938 100%);
+    --cloud: #fffff5cc;
+    --mount1: #628558;
+    --mount2: #486942;
+    --label-bg: #f9f6ebd9;
+    --label-border: #9a7b4f;
+    --label-text: #2e3d28;
+    --lane-rail: #e8dcc0;
+    --lane-step-dark: #6e4e32;
+    --lane-step-light: #a87c52;
+    --pill-bg: #1f2e2466;
+    --pill-border: #e8dcc044;
+    --team-bg: #ffffff0c;
+    --team-active-bg: #d9c59a24;
+    --team-active-border: #e6c675;
+    --dice-color: #f3d27a;
+    --result-color: #ffe399;
+    --btn-primary: linear-gradient(#eed387,#d4a946);
+    --btn-primary-text: #2b210e;
+    --btn-primary-shadow: #85631e;
+    --btn-fs: linear-gradient(#5c8256,#3c5938);
+    --btn-fs-shadow: #21331e;
+    --modal-box-bg: linear-gradient(145deg,#33493a,#1e2d23);
+    --start-dark: #2c4029;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:system-ui,'Noto Sans TC',sans-serif;
+    min-height:100vh;
+    transition:background .35s ease, color .25s ease;
+  }
+  header{
+    padding:12px 22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid var(--border);
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  h1{margin:0;font-size:clamp(22px,3vw,34px)}
+  .header-right{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .theme-picker{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    background:var(--pill-bg);
+    border:1px solid var(--pill-border);
+    padding:4px 8px;
+    border-radius:30px;
+  }
+  .theme-label{
+    font-size:12px;
+    font-weight:800;
+    color:var(--muted);
+    padding:0 4px;
+    white-space:nowrap;
+  }
+  .theme-btn{
+    border:1px solid transparent;
+    border-radius:20px;
+    padding:5px 10px;
+    font-size:12px;
+    font-weight:900;
+    cursor:pointer;
+    color:#fff;
+    opacity:.72;
+    transition:transform .12s ease, opacity .15s ease, border-color .15s ease;
+    white-space:nowrap;
+  }
+  .theme-btn:hover{opacity:1;transform:translateY(-1px)}
+  .theme-btn.active{
+    opacity:1;
+    border-color:#fff;
+    box-shadow:0 0 0 2px #0004;
+    transform:scale(1.04);
+  }
+  .theme-btn[data-set="midnight"]{background:#2e4873}
+  .theme-btn[data-set="festive"]{background:#a8242c}
+  .theme-btn[data-set="mint"]{background:#2ca88f}
+  .theme-btn[data-set="neon"]{background:linear-gradient(90deg,#8b2bff,#e136ff)}
+  .theme-btn[data-set="forest"]{background:#4c6e48}
+
+  .muted{color:var(--muted);font-size:13px}
+  .layout{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 330px;
+    gap:14px;
+    padding:14px;
+    max-width:1680px;
+    margin:auto;
+  }
+  .stage,.card{
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:14px;
+    box-shadow:0 10px 28px #0002;
+  }
+  /* 舞台與背景 */
+  .view{
+    height:680px;
+    position:relative;
+    overflow:hidden;
+    border-radius:14px;
+    background:var(--view-bg);
+    box-shadow:inset 0 0 30px #0004;
+    transition:background .35s ease;
+  }
+  .cloud{
+    position:absolute;top:12%;left:12%;width:90px;height:24px;
+    border-radius:30px;background:var(--cloud);
+    box-shadow:30px -10px 0 4px var(--cloud),62px 1px 0 -2px var(--cloud);
+  }
+  .cloud.c2{left:72%;top:20%;transform:scale(.75)}
+  .mount{
+    position:absolute;bottom:34%;
+    border-left:150px solid transparent;
+    border-right:150px solid transparent;
+    border-bottom:180px solid var(--mount1);
+  }
+  .m1{left:-40px}
+  .m2{right:-70px;border-bottom-color:var(--mount2);transform:scale(1.15)}
+
+  /* 左側樓層尺標 */
+  .labels{
+    position:absolute;z-index:4;left:12px;top:24px;bottom:48px;
+    width:98px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    align-items:center;
+    text-align:center;
+    color:var(--label-text);font-weight:900;font-size:21px;
+    text-shadow:0 1px 2px #00000018;
+    background:var(--label-bg);padding:10px 4px;border-radius:12px;
+    border:2px solid var(--label-border);
+    box-shadow:0 4px 14px #0003;
+  }
+  .labels span{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    text-align:center;
+    font-weight:900;
+    line-height:1.1;
+    border-bottom:1px dashed #80808038;
+    padding:1px 0;
+  }
+  .labels span:last-child{
+    border-bottom:none;
+    font-size:18px;
+  }
+
+  /* 三道階梯賽道 */
+  .stairs-wrap{
+    position:absolute;
+    left:124px;right:24px;top:20px;bottom:44px;
+    display:flex;
+    justify-content:space-around;
+    align-items:stretch;
+    gap:20px;
+    z-index:3;
+  }
+  .lane{
+    position:relative;
+    flex:1;
+    max-width:240px;
+    border-left:6px solid var(--lane-rail);
+    border-right:6px solid var(--lane-rail);
+    border-radius:8px 8px 0 0;
+    background:repeating-linear-gradient(
+      to top,
+      var(--lane-step-dark) 0px,
+      var(--lane-step-dark) 6px,
+      var(--lane-step-light) 6px,
+      var(--lane-step-light) 46px
+    );
+    box-shadow:inset 10px 0 14px #0004,inset -10px 0 14px #0004,0 10px 25px #0005;
+  }
+  .lane-title{
+    position:absolute;
+    bottom:-36px;left:50%;transform:translateX(-50%);
+    font-size:17px;font-weight:900;
+    padding:4px 14px;border-radius:20px;
+    background:#10182dee;white-space:nowrap;
+    border:1.5px solid #ffffff45;
+  }
+
+  /* 爬樓梯人物 */
+  .runner{
+    position:absolute;
+    left:50%;
+    bottom:3%;
+    transform:translateX(-50%);
+    font-size:66px;
+    line-height:1;
+    z-index:6;
+    transition:bottom .75s cubic-bezier(.22,1,.36,1);
+    filter:drop-shadow(0 8px 5px #0008);
+    user-select:none;
+  }
+  .runner.bounce{
+    animation:hop .75s ease;
+  }
+  @keyframes hop{
+    0%,100%{transform:translateX(-50%) translateY(0) scale(1)}
+    30%{transform:translateX(-50%) translateY(-20px) scale(1.1)}
+    60%{transform:translateX(-50%) translateY(-7px) scale(1.03)}
+  }
+  .tag{
+    position:absolute;
+    top:-34px;left:50%;transform:translateX(-50%);
+    font-size:16px;white-space:nowrap;
+    background:#10182df2;color:#fff;
+    padding:4px 12px;border-radius:20px;
+    font-weight:900;border:2.5px solid #fff;
+    box-shadow:0 3px 10px #0006;
+  }
+
+  /* 起跑線 */
+  .start-line{
+    position:absolute;bottom:40px;left:116px;right:18px;height:8px;
+    background:repeating-linear-gradient(90deg,#fff 0 18px,var(--start-dark) 18px 36px);
+    z-index:5;border-radius:4px;
+  }
+
+  /* 側邊欄 */
+  .side{display:flex;flex-direction:column;gap:12px}
+  .card h2{font-size:18px;margin:0 0 10px}
+  .team{
+    padding:10px 12px;background:var(--team-bg);
+    border:1px solid var(--border);border-radius:11px;margin:8px 0;
+  }
+  .team.active{
+    border-color:var(--team-active-border);
+    box-shadow:0 0 0 1px var(--team-active-border);
+    background:var(--team-active-bg);
+  }
+  .top{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:17px}
+  .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px}
+  .stats{font-size:13px;color:var(--muted);margin-top:4px}
+  .bar{height:8px;background:#00000024;border-radius:9px;margin-top:7px;overflow:hidden}
+  .fill{height:100%;border-radius:9px;transition:width .5s ease}
+  .dice{text-align:center;font-size:66px;color:var(--dice-color);padding:4px 0;line-height:1.1}
+  .dice-result-banner{
+    text-align:center;
+    font-size:20px;
+    font-weight:900;
+    color:var(--result-color);
+    margin-bottom:8px;
+    min-height:28px;
+  }
+  .controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .wide{grid-column:1/-1}
+  .btn{
+    border:0;border-radius:10px;padding:12px 10px;
+    font-weight:900;font-size:15px;cursor:pointer;
+    background:var(--btn-primary);
+    color:var(--btn-primary-text);box-shadow:0 4px var(--btn-primary-shadow);
+    transition:transform .08s ease;
+  }
+  .btn:active:not(:disabled){transform:translateY(2px)}
+  .btn:disabled{opacity:.38;cursor:not-allowed}
+  .blue{background:linear-gradient(#c5e6ff,#75c3ff);color:#122c44;box-shadow:0 4px #3477aa}
+  .green{background:linear-gradient(#a8f0c6,#57cf8f);color:#0f3822;box-shadow:0 4px #247d4e}
+  .dark{background:#3b4d70;color:#fff;box-shadow:0 4px #202d48}
+  .fs-btn{
+    padding:8px 14px;
+    font-size:14px;
+    border-radius:30px;
+    border:1px solid #ffffff55;
+    background:var(--btn-fs);
+    color:#fff;
+    font-weight:900;
+    cursor:pointer;
+    box-shadow:0 3px var(--btn-fs-shadow);
+    white-space:nowrap;
+  }
+  .fs-btn:hover{filter:brightness(1.12)}
+  .log{font-size:13px;color:var(--muted);line-height:1.6;max-height:150px;overflow:auto}
+  .log div{border-bottom:1px solid var(--border);padding:4px 2px}
+  .pill{
+    background:var(--pill-bg);
+    border:1px solid var(--pill-border);
+    border-radius:30px;padding:6px 12px;font-size:13px;font-weight:700
+  }
+
+  /* 彈窗 */
+  .modal{
+    display:none;position:fixed;inset:0;background:#050a16e2;
+    z-index:20;align-items:center;justify-content:center;padding:20px;
+  }
+  .modal.show{display:flex}
+  .box{
+    max-width:640px;width:100%;padding:34px 30px;border-radius:24px;
+    background:var(--modal-box-bg);
+    color:var(--text);
+    border:2px solid var(--border);text-align:center;
+    box-shadow:0 24px 70px #000b;
+  }
+  .modal-sub{
+    font-size:24px;
+    font-weight:900;
+    color:var(--result-color);
+    margin:10px 0 6px;
+  }
+  .task{font-size:28px;font-weight:900;color:var(--text);line-height:1.5;margin:20px 0 28px}
+  .footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
+
+  /* 畫面中央擲骰動畫遮罩 */
+  .dice-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#050a16cc;
+    backdrop-filter:blur(4px);
+    z-index:30;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:20px;
+  }
+  .dice-overlay.show{display:flex}
+  .big-dice{
+    font-size:168px;
+    line-height:1;
+    color:var(--dice-color);
+    filter:drop-shadow(0 16px 32px #0009);
+    display:inline-block;
+  }
+  .big-dice.spinning{
+    animation:diceSpin .45s linear infinite;
+  }
+  @keyframes diceSpin{
+    0%{transform:rotate(0deg) scale(1)}
+    25%{transform:rotate(90deg) scale(1.18)}
+    50%{transform:rotate(180deg) scale(1)}
+    75%{transform:rotate(270deg) scale(1.18)}
+    100%{transform:rotate(360deg) scale(1)}
+  }
+  .big-dice.landed{
+    animation:dicePop .45s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes dicePop{
+    0%{transform:scale(.6)}
+    60%{transform:scale(1.22)}
+    100%{transform:scale(1)}
+  }
+  .dice-overlay-title{
+    font-size:34px;
+    font-weight:900;
+    color:#fff;
+    text-shadow:0 4px 14px #000a;
+    text-align:center;
+  }
+  .dice-overlay-result{
+    font-size:48px;
+    font-weight:900;
+    color:#ffe49a;
+    text-shadow:0 4px 18px #000b;
+    min-height:60px;
+    text-align:center;
+  }
+
+  /* 全螢幕模式微調 */
+  :fullscreen .view{height:calc(100vh - 170px);min-height:620px}
+  :-webkit-full-screen .view{height:calc(100vh - 170px);min-height:620px}
+
+  @media(max-width:900px){
+    .layout{grid-template-columns:1fr}
+    .view{height:560px}
+    .side{display:grid;grid-template-columns:1fr 1fr}
+    .side .card:last-child{grid-column:1/-1}
+  }
+  @media(max-width:580px){
+    .side{display:flex}
+    .stairs-wrap{left:84px;right:10px;gap:8px}
+    .labels{left:6px;width:70px;font-size:16px;padding:6px 2px}
+    .labels span:last-child{font-size:14px}
+    .runner{font-size:48px}
+    .tag{font-size:13px;padding:3px 8px}
+    .big-dice{font-size:120px}
+    .dice-overlay-result{font-size:32px}
+  }
+</style>
+</head>
+<body data-theme="midnight">
+<header>
+  <div>
+    <h1>🏆 幸運爬樓梯</h1>
+    <div class="muted">STAIR RACE · 三組可愛狗狗競賽｜每次擲骰 1F～6F</div>
+  </div>
+  <div class="header-right">
+    <div class="theme-picker" id="themePicker" aria-label="切換風格主題">
+      <span class="theme-label">🎨 風格</span>
+      <button type="button" class="theme-btn active" data-set="midnight">星空藍</button>
+      <button type="button" class="theme-btn" data-set="festive">喜慶紅金</button>
+      <button type="button" class="theme-btn" data-set="mint">清新薄荷</button>
+      <button type="button" class="theme-btn" data-set="neon">霓虹派對</button>
+      <button type="button" class="theme-btn" data-set="forest">森系木質</button>
+    </div>
+    <div class="pill" id="round">第 1 / 10 輪</div>
+    <button class="fs-btn" id="fullscreenBtn" type="button">⛶ 全螢幕</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage">
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+      <span class="pill">🎲 擲骰前進 (1-6F) · 完成任務 · 抽紅包</span>
+      <span class="pill" id="lead">目前領先：並列</span>
+    </div>
+    <div class="view">
+      <div class="cloud"></div>
+      <div class="cloud c2"></div>
+      <div class="mount m1"></div>
+      <div class="mount m2"></div>
+
+      <div class="labels" id="floorLabels"></div>
+
+      <div class="stairs-wrap">
+        <div class="lane">
+          <div class="runner" id="r0"><span class="tag" style="border-color:#ff626f">紅隊 · 0F</span>🐕</div>
+          <div class="lane-title" style="color:#ff9ba3">紅隊 · 柴犬</div>
+        </div>
+        <div class="lane">
+          <div class="runner" id="r1"><span class="tag" style="border-color:#58b7ff">藍隊 · 0F</span>🐩</div>
+          <div class="lane-title" style="color:#9ad4ff">藍隊 · 貴賓犬</div>
+        </div>
+        <div class="lane">
+          <div class="runner" id="r2"><span class="tag" style="border-color:#ffd45b">黃隊 · 0F</span>🦮</div>
+          <div class="lane-title" style="color:#ffe69b">黃隊 · 黃金獵犬</div>
+        </div>
+      </div>
+
+      <div class="start-line"></div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="card">
+      <h2>📊 即時排名</h2>
+      <div id="teams"></div>
+    </section>
+
+    <section class="card">
+      <h2>🎮 主持人控制台</h2>
+      <div class="muted" id="current" style="font-size:14px;font-weight:700">輪到紅隊代表擲骰</div>
+      <div class="dice" id="dice">🎲</div>
+      <div class="dice-result-banner" id="diceResult"></div>
+      <div class="controls">
+        <button class="btn wide" id="roll">擲骰子</button>
+        <button class="btn blue" id="done" disabled>完成任務／已抽紅包</button>
+        <button class="btn dark" id="next" disabled>下一組</button>
+        <button class="btn green wide" id="restore" disabled>⏪ 回到前一次遊戲記錄</button>
+        <button class="btn dark wide" id="reset">重新開始</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>📜 比賽紀錄</h2>
+      <div class="log" id="log"><div>遊戲準備開始！三組位於同一起跑線。</div></div>
+    </section>
+  </aside>
+</main>
+
+<div class="footer">投影建議：點擊右上角「全螢幕」或按 F11｜每組 10 位代表依序參賽｜每次擲骰前進 1～6 層，完成任務後抽紅包</div>
+
+<!-- 畫面中央擲骰動畫 -->
+<div class="dice-overlay" id="diceOverlay">
+  <div class="dice-overlay-title" id="diceOverlayTitle">正在擲骰子...</div>
+  <div class="big-dice" id="bigDice">🎲</div>
+  <div class="dice-overlay-result" id="diceOverlayResult"></div>
+</div>
+
+<!-- 任務 / 幸運彈窗 -->
+<div class="modal" id="modal">
+  <div class="box">
+    <div style="font-size:56px" id="mi">🎯</div>
+    <h2 id="mt" style="margin:8px 0 4px;font-size:28px">挑戰樓層</h2>
+    <div class="modal-sub" id="ms"></div>
+    <div class="task" id="task"></div>
+    <button class="btn" id="md" style="padding:16px 34px;font-size:18px">完成任務／已抽紅包</button>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'lucky_stair_race_save_v1';
+const THEME_KEY = 'lucky_stair_race_theme_v1';
+
+const T = [
+  { n: '紅隊', breed: '柴犬', icon: '🐕', c: '#ff626f', p: 0, t: 0 },
+  { n: '藍隊', breed: '貴賓犬', icon: '🐩', c: '#58b7ff', p: 0, t: 0 },
+  { n: '黃隊', breed: '黃金獵犬', icon: '🦮', c: '#ffd45b', p: 0, t: 0 }
+];
+
+const tasks = [
+  '🎤 唱一段大家都聽過的歌，讓大家猜歌名！',
+  '🎭 用動作模仿一種動物，不能說話！',
+  '🧠 10 秒內說出 5 種水果！',
+  '💃 跟著音樂跳舞 10 秒！',
+  '🎶 對同桌隊友清唱一首歌！',
+  '🤪 搞怪/可愛 5 連拍！',
+  '🎬 模仿一位知名人物，讓大家猜！',
+  '🥂 向全場敬酒，說祝福語！',
+  '😤 用憤怒的語氣表情稱讚主持人！',
+  '🎵 哼唱一首歌，讓隊友猜歌名！'
+];
+
+const lucky = [
+  '🍀 財神眷顧！免挑戰，直接抽紅包！',
+  '💰 好運樓層！免挑戰，直接抽紅包！',
+  '✨ 幸運降臨！免挑戰，可直接找主持人抽紅包！'
+];
+
+const MAX_ROUNDS = 10;
+const DICE_FACES = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+
+let turn = 0;        // 0:紅, 1:藍, 2:黃
+let roundNo = 1;     // 第幾輪
+let phase = 'ready'; // 'ready' | 'rolling' | 'task' | 'done' | 'end'
+let logs = ['遊戲準備開始！三組位於同一起跑線。'];
+let lastResultText = '';
+
+const $ = id => document.getElementById(id);
+
+/* 主題切換 */
+function applyTheme(theme) {
+  document.body.dataset.theme = theme;
+  document.querySelectorAll('.theme-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.set === theme);
+  });
+  try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+}
+
+document.querySelectorAll('.theme-btn').forEach(btn => {
+  btn.addEventListener('click', () => applyTheme(btn.dataset.set));
+});
+
+try {
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  if (savedTheme) applyTheme(savedTheme);
+} catch (e) {}
+
+function renderLogs() {
+  $('log').innerHTML = logs.map(msg => `<div>${msg}</div>`).join('');
+}
+
+function addLog(msg) {
+  logs.unshift(msg);
+  renderLogs();
+}
+
+function saveGame() {
+  try {
+    const state = {
+      teams: T.map(t => ({ p: t.p, t: t.t })),
+      turn,
+      roundNo,
+      phase: (phase === 'task' || phase === 'rolling') ? 'ready' : phase,
+      dice: $('dice').textContent,
+      lastResultText,
+      logs
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    updateRestoreButton();
+  } catch (e) {
+    console.warn('無法儲存遊戲進度', e);
+  }
+}
+
+function hasSavedGame() {
+  try {
+    return !!localStorage.getItem(STORAGE_KEY);
+  } catch (e) {
+    return false;
+  }
+}
+
+function updateRestoreButton() {
+  $('restore').disabled = !hasSavedGame();
+}
+
+function restoreGame() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const state = JSON.parse(raw);
+    if (Array.isArray(state.teams) && state.teams.length === T.length) {
+      state.teams.forEach((st, i) => {
+        T[i].p = st.p || 0;
+        T[i].t = st.t || 0;
+      });
+    }
+    turn = typeof state.turn === 'number' ? state.turn : 0;
+    roundNo = typeof state.roundNo === 'number' ? state.roundNo : 1;
+    phase = state.phase || 'ready';
+    if (state.dice) $('dice').textContent = state.dice;
+    lastResultText = state.lastResultText || '';
+    if (Array.isArray(state.logs) && state.logs.length > 0) {
+      logs = state.logs;
+    }
+    $('modal').classList.remove('show');
+    $('diceOverlay').classList.remove('show');
+    addLog('⏪ 已恢復前一次的遊戲記錄！');
+    draw();
+  } catch (e) {
+    console.warn('讀取遊戲進度失敗', e);
+  }
+}
+
+function draw() {
+  // 動態樓層視窗（至少顯示 0F~12F，每層樓都完整顯示）
+  const maxFloor = Math.max(12, ...T.map(x => x.p));
+  const minFloor = Math.max(0, maxFloor - 12);
+  const span = maxFloor - minFloor;
+
+  // 更新左側樓層刻度：每層都顯示
+  const labels = [];
+  for (let f = maxFloor; f >= minFloor; f--) {
+    labels.push(f === 0 ? '起點 0F' : `${f}F`);
+  }
+  $('floorLabels').innerHTML = labels.map(l => `<span>${l}</span>`).join('');
+
+  // 更新 3 隻狗狗選手位置
+  T.forEach((t, i) => {
+    const local = Math.max(0, Math.min(span, t.p - minFloor));
+    const percent = 2 + (local / span) * 84;
+    const runner = $('r' + i);
+    runner.style.bottom = percent + '%';
+    runner.querySelector('.tag').textContent = `${t.n} · ${t.p}F`;
+  });
+
+  // 即時排名
+  const sorted = [...T].sort((a, b) => b.p - a.p);
+  const isTie = sorted[0].p === sorted[1].p;
+  $('lead').textContent = '目前領先：' + (isTie ? '並列' : `${sorted[0].n} (${sorted[0].p}F)`);
+
+  const maxBar = Math.max(6, ...T.map(x => x.p));
+  $('teams').innerHTML = sorted.map((t, i) => {
+    const isCurrent = t.n === T[turn].n && phase !== 'end';
+    return `
+      <div class="team ${isCurrent ? 'active' : ''}">
+        <div class="top">
+          <span><i class="dot" style="background:${t.c}"></i>${i + 1}. ${t.icon} ${t.n}（${t.breed}）</span>
+          <span>${t.p} F</span>
+        </div>
+        <div class="stats">已完成 ${t.t} / ${MAX_ROUNDS} 回合</div>
+        <div class="bar">
+          <div class="fill" style="width:${Math.min(100, (t.p / maxBar) * 100)}%;background:${t.c}"></div>
+        </div>
+      </div>`;
+  }).join('');
+
+  // 狀態文字與按鈕控制
+  $('round').textContent = `第 ${Math.min(MAX_ROUNDS, roundNo)} / ${MAX_ROUNDS} 輪`;
+  $('diceResult').textContent = lastResultText;
+
+  if (phase === 'ready') {
+    $('current').textContent = `輪到 ${T[turn].icon} ${T[turn].n} 代表擲骰`;
+    $('roll').disabled = false;
+    $('done').disabled = true;
+    $('next').disabled = true;
+  } else if (phase === 'rolling') {
+    $('current').textContent = `${T[turn].icon} ${T[turn].n} 正在擲骰子...`;
+    $('roll').disabled = true;
+    $('done').disabled = true;
+    $('next').disabled = true;
+  } else if (phase === 'task') {
+    $('current').textContent = `${T[turn].icon} ${T[turn].n} 任務挑戰中，完成後請點「完成任務」`;
+    $('roll').disabled = true;
+    $('done').disabled = false;
+    $('next').disabled = true;
+  } else if (phase === 'done') {
+    $('current').textContent = `${T[turn].icon} ${T[turn].n} 已抽紅包！請點「下一組」`;
+    $('roll').disabled = true;
+    $('done').disabled = true;
+    $('next').disabled = false;
+  } else {
+    $('current').textContent = '比賽結束！感謝大家參與';
+    $('roll').disabled = true;
+    $('done').disabled = true;
+    $('next').disabled = true;
+  }
+
+  renderLogs();
+  updateRestoreButton();
+}
+
+function showModal(title, sub, task, icon, btnText, onClick) {
+  $('mt').textContent = title;
+  $('ms').textContent = sub;
+  $('task').textContent = task;
+  $('mi').textContent = icon;
+  $('md').textContent = btnText;
+  $('md').onclick = onClick;
+  $('modal').classList.add('show');
+}
+
+function roll() {
+  if (phase !== 'ready') return;
+  const t = T[turn];
+  const d = 1 + Math.floor(Math.random() * 6);
+
+  phase = 'rolling';
+  lastResultText = '';
+  draw();
+
+  const overlay = $('diceOverlay');
+  const bigDice = $('bigDice');
+  const overlayTitle = $('diceOverlayTitle');
+  const overlayResult = $('diceOverlayResult');
+
+  overlayTitle.textContent = `${t.icon} ${t.n} 正在擲骰子...`;
+  overlayResult.textContent = '';
+  bigDice.classList.remove('landed');
+  bigDice.classList.add('spinning');
+  overlay.classList.add('show');
+
+  const spinInterval = setInterval(() => {
+    const rFace = Math.floor(Math.random() * 6);
+    bigDice.textContent = DICE_FACES[rFace];
+  }, 110);
+
+  setTimeout(() => {
+    clearInterval(spinInterval);
+    bigDice.classList.remove('spinning');
+    bigDice.classList.add('landed');
+    bigDice.textContent = DICE_FACES[d - 1];
+    overlayTitle.textContent = `${t.icon} ${t.n} 擲出結果！`;
+    overlayResult.textContent = `🎉 擲出 ${d} 點！前進 ${d} 層！`;
+
+    t.p += d;
+    $('dice').textContent = DICE_FACES[d - 1];
+    lastResultText = `擲出 ${d} 點（抵達 ${t.p}F）`;
+    addLog(`${t.icon} ${t.n} 擲出 ${d} 點，前進 ${d} 層，抵達 ${t.p}F。`);
+
+    setTimeout(() => {
+      overlay.classList.remove('show');
+      phase = 'task';
+      draw();
+      saveGame();
+
+      const runner = $('r' + turn);
+      runner.classList.remove('bounce');
+      void runner.offsetWidth;
+      runner.classList.add('bounce');
+
+      setTimeout(() => {
+        if (Math.random() < 0.10) {
+          const luckyText = lucky[Math.floor(Math.random() * lucky.length)];
+          showModal(
+            '🍀 幸運樓層',
+            `${t.icon} ${t.n} 擲出 ${d} 點，抵達 ${t.p}F`,
+            luckyText,
+            '🍀',
+            '完成任務／已抽紅包',
+            finishTask
+          );
+        } else {
+          const taskText = tasks[Math.floor(Math.random() * tasks.length)];
+          showModal(
+            '🎯 挑戰樓層',
+            `${t.icon} ${t.n} 擲出 ${d} 點，抵達 ${t.p}F · 完成後抽紅包`,
+            taskText,
+            '🎯',
+            '完成任務／已抽紅包',
+            finishTask
+          );
+        }
+      }, 650);
+    }, 1200);
+  }, 3100);
+}
+
+function finishTask() {
+  if (phase !== 'task') return;
+  const t = T[turn];
+  $('modal').classList.remove('show');
+  t.t++;
+  addLog(`${t.icon} ${t.n} 完成第 ${t.t} 次挑戰並抽取紅包。`);
+  phase = 'done';
+  draw();
+  saveGame();
+
+  if (T.every(x => x.t >= MAX_ROUNDS)) {
+    endGame();
+  }
+}
+
+function nextTurn() {
+  if (phase !== 'done') return;
+  turn++;
+  if (turn >= T.length) {
+    turn = 0;
+    roundNo++;
+  }
+  $('dice').textContent = '🎲';
+  lastResultText = '';
+  if (roundNo > MAX_ROUNDS) {
+    endGame();
+  } else {
+    phase = 'ready';
+    draw();
+    saveGame();
+  }
+}
+
+function endGame() {
+  phase = 'end';
+  draw();
+  saveGame();
+  const s = [...T].sort((a, b) => b.p - a.p);
+  showModal(
+    '🏆 比賽結束！',
+    `冠軍：${s[0].icon} ${s[0].n} · ${s[0].p}F`,
+    `第二名：${s[1].icon} ${s[1].n}（${s[1].p}F）　｜　第三名：${s[2].icon} ${s[2].n}（${s[2].p}F）`,
+    '🏆',
+    '關閉並查看最終排名',
+    () => $('modal').classList.remove('show')
+  );
+}
+
+function resetGame() {
+  T.forEach(t => { t.p = 0; t.t = 0; });
+  turn = 0;
+  roundNo = 1;
+  phase = 'ready';
+  lastResultText = '';
+  logs = ['遊戲準備開始！三組位於同一起跑線。'];
+  $('dice').textContent = '🎲';
+  $('modal').classList.remove('show');
+  $('diceOverlay').classList.remove('show');
+  draw();
+  saveGame();
+}
+
+// 全螢幕切換功能
+function toggleFullscreen() {
+  const docEl = document.documentElement;
+  if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+    if (docEl.requestFullscreen) {
+      docEl.requestFullscreen().catch(() => {});
+    } else if (docEl.webkitRequestFullscreen) {
+      docEl.webkitRequestFullscreen();
+    }
+  } else {
+    if (document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    } else if (document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
+    }
+  }
+}
+
+function updateFullscreenBtn() {
+  const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  $('fullscreenBtn').textContent = isFs ? '🗗 退出全螢幕' : '⛶ 全螢幕';
+}
+
+document.addEventListener('fullscreenchange', updateFullscreenBtn);
+document.addEventListener('webkitfullscreenchange', updateFullscreenBtn);
+
+// 綁定所有按鈕事件
+$('roll').onclick = roll;
+$('done').onclick = finishTask;
+$('next').onclick = nextTurn;
+$('restore').onclick = restoreGame;
+$('reset').onclick = resetGame;
+$('md').onclick = finishTask;
+$('fullscreenBtn').onclick = toggleFullscreen;
+
+// 初始化畫面
+draw();
+</script>
+</body>
+</html>
